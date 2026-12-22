@@ -91,10 +91,10 @@ function insertItem(patch: ItemPatch = {}): number {
 async function getItems(
   headers: Record<string, string> = {},
   query = "",
-): Promise<{ status: number; body: { items?: Array<Record<string, unknown>>; error?: string } }> {
+): Promise<{ status: number; body: { items?: Array<Record<string, unknown>>; has_more?: boolean; next_cursor?: number | null; error?: string } }> {
   const res = await app.request(`/api/bot/items${query}`, { headers });
   const text = await res.text();
-  return { status: res.status, body: JSON.parse(text) as { items?: Array<Record<string, unknown>>; error?: string } };
+  return { status: res.status, body: JSON.parse(text) as { items?: Array<Record<string, unknown>>; has_more?: boolean; next_cursor?: number | null; error?: string } };
 }
 
 const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
@@ -273,4 +273,63 @@ test("管理接口：生成 / 列表 / 撤销 / 轮换都走 ADMIN_TOKEN 闸门"
   });
   assert.equal(revokeRes.status, 200);
   assert.equal((await getItems(bearer(createdBody.token))).status, 401);
+});
+
+/* ------------------------------ 6. 游标与翻页连续性 ------------------------------ */
+
+test("翻页：扫描批次内含被过滤行且 kept 截断到 limit 时，游标锚定最后返回项，两页不漏条目", async () => {
+  const limit = 30;
+  // 30 条付费/非福利行（会被推送口径整批过滤）+ 60 条福利行；标题用互不相似的 ASCII 串，
+  // 避免 TitleDeduper 的话题聚类把相似中文标题折叠，干扰截断场景的构造。
+  for (let i = 0; i < 30; i++) {
+    insertItem({ title: `付费行${i}`, kind: "deal", obtain: "paid", price: 50, isFree: false });
+  }
+  const passingIds: number[] = [];
+  for (let i = 0; i < 60; i++) {
+    passingIds.push(insertItem({ title: `Freebie Item ${String(i).padStart(3, "0")} v${i}` }));
+  }
+
+  const created = createBotToken();
+  const page1 = await getItems(bearer(created.token), `?limit=${limit}`);
+  assert.equal(page1.body.items?.length, limit, "第一页应返回满 limit 条");
+  assert.equal(page1.body.has_more, true, "去重后超过 limit 被截断，has_more 必须为 true");
+  const cursor = page1.body.next_cursor as number;
+  assert.equal(cursor, passingIds[passingIds.length - limit], "游标必须锚定本页最后返回的那一行，不能跳到扫描批末尾");
+
+  const page2 = await getItems(bearer(created.token), `?limit=${limit}&after=${cursor}`);
+  assert.equal(page2.body.items?.length, limit, "第二页应把截断剩下的候选补齐");
+  assert.equal(page2.body.has_more, false);
+
+  const ids1 = page1.body.items!.map((it) => it.id as number);
+  const ids2 = page2.body.items!.map((it) => it.id as number);
+  assert.equal(new Set([...ids1, ...ids2]).size, passingIds.length, "两页合并后必须覆盖全部福利行，不漏不重");
+  assert.deepEqual(
+    [...ids1, ...ids2].sort((a, b) => b - a),
+    [...passingIds].sort((a, b) => b - a),
+    "两页合起来恰好是全部通过过滤的条目",
+  );
+});
+
+test("翻页：kept 为空的批次能推进到下一批并最终终止，不死循环", async () => {
+  const limit = 20;
+  // 120 条全部被过滤：第一批扫描 100 行（scanLimit）kept 为空，游标必须跳过这 100 行进到第二批；
+  // 第二批只剩 20 行且不足 scanLimit，必须收尾。
+  const insertedIds: number[] = [];
+  for (let i = 0; i < 120; i++) {
+    insertedIds.push(
+      insertItem({ title: `全过滤行${i}`, kind: "deal", obtain: "paid", price: 50, isFree: false }),
+    );
+  }
+
+  const created = createBotToken();
+  const page1 = await getItems(bearer(created.token), `?limit=${limit}`);
+  assert.equal(page1.body.items?.length, 0);
+  assert.equal(page1.body.has_more, true, "扫描批满且 kept 为空时仍需推进，不能报没有更多");
+  const cursor1 = page1.body.next_cursor as number;
+  assert.equal(cursor1, insertedIds[20], "空批游标应推进到本批扫描到的最小 id 之后");
+
+  const page2 = await getItems(bearer(created.token), `?limit=${limit}&after=${cursor1}`);
+  assert.equal(page2.body.items?.length, 0);
+  assert.equal(page2.body.has_more, false, "不足 scanLimit 且 kept 为空时收尾");
+  assert.equal(page2.body.next_cursor, insertedIds[0]);
 });

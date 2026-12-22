@@ -38,7 +38,7 @@ export type BotItemsQuery = {
 
 export type BotItemsResult = {
   items: BotItem[];
-  /** 下一页游标；没有更多时仍返回最后扫描到的 id，调用方按 has_more 判断即可 */
+  /** 下一页游标：锚定本页实际返回的最后一条 id（kept 为空时回退到本批扫描末位 id）；调用方按 has_more 判断是否还有更多 */
   next_cursor: number | null;
   has_more: boolean;
 };
@@ -88,7 +88,8 @@ function parseCodes(raw: string | null): string[] {
  * - `dedupeByTitle()`：与推送同一个 `TitleDeduper`（同标题 / 同 canonical_id / 同 URL 只留一条）。
  *
  * 注意扫描粒度：SQL 先按时间/游标召回一批（最多 500 行），JS 过滤后再截到 limit。
- * 游标取「最后扫描到的 id」而不是「最后返回的 id」，这样被过滤掉的行不会让下一次拉取卡住。
+ * 游标锚定本页实际返回的最后一条 id，截断时下一页从其后继续，被过滤掉的行不会卡住翻页；
+ * kept 为空时回退到本批扫描到的最小 id，跳过空批继续推进。
  */
 export function listBotItems(query: BotItemsQuery = {}): BotItemsResult {
   const limit = Math.min(Math.max(Math.floor(Number(query.limit) || 20), 1), 100);
@@ -153,7 +154,8 @@ export function listBotItems(query: BotItemsQuery = {}): BotItemsResult {
     });
   }
 
-  const kept = dedupeByTitle(candidates, []).slice(0, limit);
+  const deduped = dedupeByTitle(candidates, []);
+  const kept = deduped.slice(0, limit);
   const items: BotItem[] = kept.map(({ row, fresh }) => ({
     id: row.id,
     title: row.title,
@@ -168,10 +170,13 @@ export function listBotItems(query: BotItemsQuery = {}): BotItemsResult {
     source: row.source_id,
     published_at: row.published_at,
   }));
-
+  // 游标锚定本页**实际返回**的最后一条 id：被过滤/去重掉的行不会越过未返回的候选，
+  // 截断（kept > limit）时下一页从最后返回项之后继续，不丢条目；kept 为空时回退到
+  // 本批扫描到的最小 id，跳过这个空批继续推进，不会卡在同一批上死循环。
+  const nextCursor = kept.length > 0 ? kept[kept.length - 1]!.row.id : rows[rows.length - 1]!.id;
   return {
     items,
-    next_cursor: rows[rows.length - 1]!.id,
-    has_more: rows.length === scanLimit,
+    next_cursor: nextCursor,
+    has_more: deduped.length > limit || rows.length === scanLimit,
   };
 }
