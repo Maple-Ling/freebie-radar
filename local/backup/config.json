@@ -1,0 +1,2692 @@
+{
+  "channels": [
+    {
+      "key": "deals",
+      "label": "购物好价",
+      "categories": [
+        "goods"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "category"
+    },
+    {
+      "key": "games",
+      "label": "游戏限免",
+      "categories": [
+        "game"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "category"
+    },
+    {
+      "key": "vps",
+      "label": "VPS/主机",
+      "categories": [
+        "vps"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "category"
+    },
+    {
+      "key": "community",
+      "label": "社区/羊毛",
+      "categories": [
+        "ai",
+        "cloud",
+        "domain",
+        "media",
+        "design",
+        "dev",
+        "edu",
+        "bankcard",
+        "lottery",
+        "invite",
+        "offline",
+        "security",
+        "hardware",
+        "carpool",
+        "other"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "category"
+    },
+    {
+      "key": "tech-news",
+      "label": "科技/资讯",
+      "categories": [
+        "tech"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "news"
+    },
+    {
+      "key": "opensource",
+      "label": "开源/AI",
+      "categories": [
+        "opensource"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "category"
+    },
+    {
+      "key": "resources",
+      "label": "资源/破解",
+      "categories": [
+        "software"
+      ],
+      "exclude": [],
+      "visible": true,
+      "labelStyle": "category"
+    }
+  ],
+  "push": {
+    "enabled": true,
+    "pushTiming": "instant_first",
+    "syncPrePushLimit": 20,
+    "pushAfterBackfill": true,
+    "aiFallbackMode": "rule_fallback",
+    "onlyAiKeep": true,
+    "instantScore": 70,
+    "batchScore": 60,
+    "instantOnCodes": true,
+    "instantOnUrgent": true,
+    "maxPerHour": 24,
+    "maxPerInstant": 5,
+    "batchIntervalMin": 30,
+    "maxPerBatch": 8,
+    "quietEnabled": true,
+    "quietHours": "23:30-08:00",
+    "deliverVia": "telegram",
+    "webhookUrl": "",
+    "webhookSecret": "",
+    "webhookType": "generic",
+    "webhookTemplate": "",
+    "quietAction": "batch",
+    "timezone": "Asia/Shanghai",
+    "maxAgeHours": 72,
+    "langMode": "all",
+    "sourceMode": "all",
+    "sourceIds": [],
+    "includePrice": true,
+    "includeDeadline": true,
+    "includeScore": true,
+    "includeObtain": true,
+    "includeAiReason": true,
+    "customHeader": "",
+    "dedupeByTitle": true,
+    "maxPrice": null,
+    "obtainModes": [
+      "free"
+    ],
+    "kinds": [
+      "freebie"
+    ],
+    "categories": [
+      "ai",
+      "cloud",
+      "vps",
+      "domain",
+      "opensource",
+      "software",
+      "dev",
+      "design",
+      "security",
+      "hardware",
+      "media",
+      "game",
+      "carpool",
+      "trade",
+      "finance",
+      "stock",
+      "tech",
+      "news",
+      "goods",
+      "bankcard",
+      "lottery",
+      "offline",
+      "invite",
+      "edu",
+      "pan",
+      "other"
+    ],
+    "prioritizeSubscribed": true,
+    "applyToDigest": true,
+    "routes": [
+      {
+        "id": "resources",
+        "name": "资源",
+        "enabled": true,
+        "kinds": [],
+        "categories": [
+          "software"
+        ],
+        "obtainModes": [],
+        "keywords": [],
+        "maxPrice": null,
+        "minScore": 60,
+        "instant": false
+      },
+      {
+        "id": "opensource",
+        "name": "开源",
+        "enabled": true,
+        "kinds": [],
+        "categories": [
+          "opensource"
+        ],
+        "obtainModes": [],
+        "keywords": [],
+        "maxPrice": null,
+        "minScore": 55,
+        "instant": false
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "api-smzdm-deals",
+      "name": "什么值得买 · 发现好价 (API)",
+      "kind": "smzdm-deals",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "channels": [
+          "2"
+        ],
+        "limit": 25,
+        "kindHint": "deal",
+        "categoryHint": "goods",
+        "fixedCategory": "goods"
+      }
+    },
+    {
+      "id": "bili-freebies",
+      "name": "B站 · 喜加一与白嫖搜索",
+      "kind": "bili",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "keywords": [
+          "免费领取",
+          "白嫖",
+          "喜加一",
+          "限时免费"
+        ],
+        "limitPerKeyword": 15
+      }
+    },
+    {
+      "id": "bsky-gamedeals",
+      "name": "Bluesky · 游戏限免大号",
+      "kind": "bsky",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "actors": [
+          "freegamefindings.bsky.social",
+          "freegamealert.bsky.social",
+          "wario64.bsky.social",
+          "cheapassgamer.com",
+          "dekudeals.com",
+          "steamdb.bsky.social"
+        ],
+        "limitPerActor": 10
+      }
+    },
+    {
+      "id": "bsky-plugins",
+      "name": "Bluesky · 免费插件与综合",
+      "kind": "bsky",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "actors": [
+          "plugindeals.net",
+          "frugalfreebies.bsky.social",
+          "freebies.bsky.social"
+        ],
+        "limitPerActor": 10
+      }
+    },
+    {
+      "id": "cctv-economy",
+      "name": "央视新闻 · 财经经济",
+      "kind": "cctv",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "channels": [
+          {
+            "channel": "economy_zixun",
+            "cb": "economy_zixun",
+            "categoryHint": "finance",
+            "limit": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "cctv-news",
+      "name": "央视新闻 · 重要新闻",
+      "kind": "cctv",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "channels": [
+          {
+            "channel": "news",
+            "cb": "news",
+            "categoryHint": "news",
+            "limit": 20
+          },
+          {
+            "channel": "china",
+            "cb": "china",
+            "categoryHint": "news",
+            "limit": 15
+          },
+          {
+            "channel": "world",
+            "cb": "world",
+            "categoryHint": "news",
+            "limit": 15
+          },
+          {
+            "channel": "society",
+            "cb": "society",
+            "categoryHint": "news",
+            "limit": 10
+          },
+          {
+            "channel": "law",
+            "cb": "law",
+            "categoryHint": "news",
+            "limit": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "cctv-tech",
+      "name": "央视新闻 · 科技前沿",
+      "kind": "cctv",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "channels": [
+          {
+            "channel": "tech",
+            "cb": "tech",
+            "categoryHint": "tech",
+            "limit": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "cheapshark-free",
+      "name": "CheapShark · 免费与 ≤$1 游戏",
+      "kind": "cheapshark",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "upperPrice": 1,
+        "pageSize": 40
+      }
+    },
+    {
+      "id": "epic-free",
+      "name": "Epic Games · 本周喜加一",
+      "kind": "epic",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "includeUpcoming": false,
+        "fixedCategory": "game"
+      }
+    },
+    {
+      "id": "gamerpower",
+      "name": "GamerPower · 免费游戏聚合",
+      "kind": "gamerpower",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "query": "type=game",
+        "limit": 60
+      }
+    },
+    {
+      "id": "gamerpower-loot",
+      "name": "GamerPower · 免费礼包与 Key",
+      "kind": "gamerpower",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "query": "type=loot",
+        "limit": 40
+      }
+    },
+    {
+      "id": "github-awesome-ai",
+      "name": "GitHub · AI 工具清单",
+      "kind": "github-readme",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "repos": [
+          {
+            "repo": "mahseema/awesome-ai-tools",
+            "limit": 40
+          }
+        ],
+        "fixedCategory": "opensource"
+      }
+    },
+    {
+      "id": "github-free-for-dev",
+      "name": "GitHub · free-for-dev",
+      "kind": "github-readme",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "repos": [
+          {
+            "repo": "ripienaar/free-for-dev",
+            "limit": 60
+          }
+        ],
+        "fixedCategory": "opensource"
+      }
+    },
+    {
+      "id": "github-public-apis",
+      "name": "GitHub · 免费公开 API",
+      "kind": "github-readme",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "repos": [
+          {
+            "repo": "public-apis/public-apis",
+            "limit": 40
+          }
+        ],
+        "fixedCategory": "opensource"
+      }
+    },
+    {
+      "id": "github-selfhosted",
+      "name": "GitHub · 开源自托管清单",
+      "kind": "github-readme",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "repos": [
+          {
+            "repo": "awesome-selfhosted/awesome-selfhosted",
+            "limit": 40
+          }
+        ],
+        "fixedCategory": "opensource"
+      }
+    },
+    {
+      "id": "gog-free",
+      "name": "GOG · 限时免费",
+      "kind": "gog",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {}
+    },
+    {
+      "id": "itad-bundles",
+      "name": "IsThereAnyDeal · 游戏慈善包",
+      "kind": "itad",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "mode": "bundles",
+        "country": "US",
+        "limit": 30,
+        "kindHint": "deal",
+        "categoryHint": "game"
+      }
+    },
+    {
+      "id": "linuxdo-develop",
+      "name": "LINUX DO · 开发调优",
+      "kind": "linuxdo",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 600,
+      "config": {
+        "categoryId": 4,
+        "rssSlug": "develop",
+        "categoryName": "开发调优",
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "linuxdo-domestic",
+      "name": "LINUX DO · 国产替代",
+      "kind": "linuxdo",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "categoryId": 98,
+        "rssSlug": "domestic",
+        "categoryName": "国产替代",
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "linuxdo-news",
+      "name": "LINUX DO · 前沿快讯",
+      "kind": "linuxdo",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 600,
+      "config": {
+        "categoryId": 34,
+        "rssSlug": "news",
+        "categoryName": "前沿快讯",
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "linuxdo-resource",
+      "name": "LINUX DO · 资源荟萃",
+      "kind": "linuxdo",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 180,
+      "config": {
+        "categoryId": 14,
+        "rssSlug": "resource",
+        "categoryName": "资源荟萃",
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "linuxdo-welfare",
+      "name": "LINUX DO · 福利羊毛",
+      "kind": "linuxdo",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 90,
+      "config": {
+        "categoryId": 36,
+        "rssSlug": "welfare",
+        "categoryName": "福利羊毛",
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "nga-carpool",
+      "name": "NGA · 分享活动买家互助（拼车拼单）",
+      "kind": "nga",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "fid": 613,
+        "forumName": "分享活动买家互助",
+        "categoryHint": "goods"
+      }
+    },
+    {
+      "id": "nga-deals",
+      "name": "NGA · 优惠信息购物指南",
+      "kind": "nga",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 600,
+      "config": {
+        "fid": 570,
+        "forumName": "优惠信息购物指南"
+      }
+    },
+    {
+      "id": "nga-trade",
+      "name": "NGA · 二手交易",
+      "kind": "nga",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1200,
+      "config": {
+        "fid": 498,
+        "forumName": "二手交易",
+        "categoryHint": "trade"
+      }
+    },
+    {
+      "id": "openrouter-free",
+      "name": "OpenRouter · 新免费大模型",
+      "kind": "openrouter",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "maxAgeDays": 14,
+        "fixedCategory": "ai"
+      }
+    },
+    {
+      "id": "rss-52pojie",
+      "name": "吾爱破解",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 10800,
+      "config": {
+        "fixedCategory": "software",
+        "feeds": [
+          {
+            "id": "52pojie-original",
+            "url": "https://www.52pojie.cn/forum.php?mod=rss&fid=2",
+            "limit": 15
+          },
+          {
+            "id": "52pojie-software",
+            "url": "https://www.52pojie.cn/forum.php?mod=rss&fid=16",
+            "limit": 20
+          },
+          {
+            "id": "52pojie-reverse",
+            "url": "https://www.52pojie.cn/forum.php?mod=rss&fid=4",
+            "limit": 15
+          },
+          {
+            "id": "52pojie-security",
+            "url": "https://www.52pojie.cn/forum.php?mod=rss&fid=41",
+            "limit": 15
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-9to5toys",
+      "name": "9to5Toys 优惠",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "9to5toys",
+            "url": "https://9to5toys.com/feed/",
+            "limit": 25
+          }
+        ],
+        "fixedCategory": "goods"
+      }
+    },
+    {
+      "id": "rss-ai-aimodeldb",
+      "name": "AI 前沿 · aimodeldb",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "ai",
+        "feeds": [
+          {
+            "id": "ai-aimodeldb",
+            "url": "https://aimodeldb.com/zh/news/rss.xml",
+            "limit": 30,
+            "categoryHint": "ai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-appinn",
+      "name": "小众软件 Appinn",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "appinn",
+            "url": "https://www.appinn.com/feed/",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-awardwallet",
+      "name": "AwardWallet · 季度返现与转点",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "awardwallet",
+            "url": "https://awardwallet.com/blog/feed/",
+            "limit": 15,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-banwagong",
+      "name": "搬瓦工中文网 · 套餐与优惠",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "banwagong",
+            "url": "https://www.banwagong.net/feed",
+            "limit": 15,
+            "categoryHint": "vps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-bbc-zh",
+      "name": "BBC 中文 · 国际要闻",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "bbc-zh",
+            "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-chinanews-china",
+      "name": "中新网 · 时政国内",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "chinanews-china",
+            "url": "https://www.chinanews.com.cn/rss/china.xml",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-chinanews-finance",
+      "name": "中新网 · 财经资讯",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "chinanews-finance",
+            "url": "https://www.chinanews.com.cn/rss/finance.xml",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-chinanews-it",
+      "name": "中新网 · IT 科技",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "chinanews-it",
+            "url": "https://www.chinanews.com.cn/rss/it.xml",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-chinanews-scroll",
+      "name": "中新网 · 滚动要闻",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "chinanews-scroll",
+            "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+            "limit": 25,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-chinanews-world",
+      "name": "中新网 · 国际要闻",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "chinanews-world",
+            "url": "https://www.chinanews.com.cn/rss/world.xml",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-cloudflare-blog",
+      "name": "Cloudflare 技术博客",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "cloud",
+        "feeds": [
+          {
+            "id": "cloudflare-blog",
+            "url": "https://blog.cloudflare.com/rss/",
+            "limit": 15,
+            "categoryHint": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-dannydealguru",
+      "name": "Danny the Deal Guru · Amex/礼卡",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "dannydealguru",
+            "url": "https://dannydealguru.com/feed/",
+            "limit": 20,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-deepflood",
+      "name": "DeepFlood · AI与实用资源",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "feeds": [
+          {
+            "id": "deepflood",
+            "url": "https://www.deepflood.com/rss.xml",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-doctorofcredit",
+      "name": "Doctor of Credit · 美卡与银行首发",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "doctorofcredit",
+            "url": "https://www.doctorofcredit.com/feed/",
+            "limit": 20,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-dw-cn",
+      "name": "德国之声 · 中文要闻",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "dw-cn",
+            "url": "https://rss.dw.com/xml/rss-chi-all",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-flyformiles-hk",
+      "name": "小斯 FlyForMiles · 香港信用卡",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "flyformiles-hk",
+            "url": "https://flyformiles.hk/feed/",
+            "limit": 15,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-freebieshark",
+      "name": "FreebieShark 免费样品",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "freebieshark",
+            "url": "https://www.freebieshark.com/feed/",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-freeflys",
+      "name": "FreeFlys · 0元样品",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "freebie",
+        "feeds": [
+          {
+            "id": "freeflys",
+            "url": "https://www.freeflys.com/feed/",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-freegroup",
+      "name": "FreeGroup · 免费资源网络社群",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "freebie",
+        "feeds": [
+          {
+            "id": "freegroup",
+            "url": "https://free.com.tw/feed/",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-freesteamkeys",
+      "name": "FreeSteamKeys · Steam 限免",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "freesteamkeys",
+            "url": "https://freesteamkeys.com/feed/",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-freestufftimes",
+      "name": "FreeStuffTimes · 0元样品",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "freebie",
+        "feeds": [
+          {
+            "id": "freestufftimes",
+            "url": "https://www.freestufftimes.com/feed",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-fuliba",
+      "name": "福利吧",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "fuliba",
+            "url": "https://fuliba.net/feed",
+            "limit": 30
+          }
+        ],
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "rss-ggdeals",
+      "name": "GG.deals · 限免与慈善包",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "ggdeals-freebies",
+            "url": "https://gg.deals/us/news/freebies/feed/",
+            "limit": 25,
+            "kindHint": "freebie",
+            "categoryHint": "game"
+          },
+          {
+            "id": "ggdeals-bundles",
+            "url": "https://gg.deals/us/news/bundles/feed/",
+            "limit": 25,
+            "kindHint": "deal",
+            "categoryHint": "game"
+          }
+        ],
+        "fixedCategory": "game"
+      }
+    },
+    {
+      "id": "rss-ghxi",
+      "name": "果核剥壳 · 免费软件资源",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "ghxi",
+            "url": "https://www.ghxi.com/feed",
+            "limit": 20
+          }
+        ],
+        "fixedCategory": "software"
+      }
+    },
+    {
+      "id": "rss-github-changelog",
+      "name": "GitHub Changelog",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "dev",
+        "feeds": [
+          {
+            "id": "github-changelog",
+            "url": "https://github.blog/changelog/feed/",
+            "limit": 15,
+            "kindHint": "info",
+            "categoryHint": "dev"
+          }
+        ],
+        "fixedCategory": "opensource"
+      }
+    },
+    {
+      "id": "rss-github-trending",
+      "name": "GitHub Trending · 每周热榜",
+      "kind": "rss",
+      "builtIn": false,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "github-trending-daily",
+            "url": "https://rsshub.rssforever.com/github/trending/daily/any",
+            "limit": 3,
+            "categoryHint": "opensource"
+          },
+          {
+            "id": "github-trending-weekly",
+            "url": "https://rsshub.rssforever.com/github/trending/weekly/any",
+            "limit": 5,
+            "categoryHint": "opensource"
+          },
+          {
+            "id": "github-trending-monthly",
+            "url": "https://rsshub.rssforever.com/github/trending/monthly/any",
+            "limit": 10,
+            "categoryHint": "opensource"
+          }
+        ],
+        "kindHint": "opensource",
+        "categoryHint": "opensource",
+        "fixedCategory": "opensource"
+      }
+    },
+    {
+      "id": "rss-giveawayoftheday",
+      "name": "Giveaway of the Day · 每日限免软件",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "giveawayoftheday",
+            "url": "https://www.giveawayoftheday.com/feed/",
+            "limit": 20
+          }
+        ],
+        "fixedCategory": "game"
+      }
+    },
+    {
+      "id": "rss-gnews-biz",
+      "name": "Google News · 商业财经头条",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "finance",
+        "feeds": [
+          {
+            "id": "gnews-biz",
+            "url": "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            "limit": 25,
+            "categoryHint": "finance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-gnews-cls",
+      "name": "财联社要闻（Google News）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "stock",
+        "feeds": [
+          {
+            "id": "gnews-cls",
+            "url": "https://news.google.com/rss/search?q=site:cls.cn&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            "limit": 20,
+            "categoryHint": "stock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-gnews-cn",
+      "name": "Google News · 中文要闻",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "gnews-cn",
+            "url": "https://news.google.com/rss?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            "limit": 25,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-gnews-tech",
+      "name": "Google News · 科技头条",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "tech",
+        "feeds": [
+          {
+            "id": "gnews-tech",
+            "url": "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            "limit": 20,
+            "categoryHint": "tech"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-gnews-world",
+      "name": "Google News · 国际头条",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "gnews-world",
+            "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-gnews-yicai",
+      "name": "第一财经（Google News）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "finance",
+        "feeds": [
+          {
+            "id": "gnews-yicai",
+            "url": "https://news.google.com/rss/search?q=site:yicai.com&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+            "limit": 20,
+            "categoryHint": "finance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-google-dev-blog",
+      "name": "Google Developers Blog",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "dev",
+        "feeds": [
+          {
+            "id": "google-dev-blog",
+            "url": "https://developers.googleblog.com/feeds/posts/default",
+            "limit": 15,
+            "kindHint": "info",
+            "categoryHint": "dev"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-heyitsfree",
+      "name": "HeyItsFree 免费样品",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "heyitsfree",
+            "url": "https://heyitsfree.net/feed/",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-hip2save",
+      "name": "Hip2Save · 美国优惠",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "hip2save",
+            "url": "https://hip2save.com/feed/",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-hnrss",
+      "name": "Hacker News（100+ 分）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "hnrss",
+            "url": "https://hnrss.org/frontpage?points=100",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-huggingface-blog",
+      "name": "Hugging Face 官方博客",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "ai",
+        "feeds": [
+          {
+            "id": "huggingface-blog",
+            "url": "https://huggingface.co/blog/feed.xml",
+            "limit": 25,
+            "kindHint": "info",
+            "categoryHint": "ai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-ifanr",
+      "name": "爱范儿 · 数码前沿",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "tech",
+        "feeds": [
+          {
+            "id": "ifanr",
+            "url": "https://www.ifanr.com/feed",
+            "limit": 20,
+            "categoryHint": "tech"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-indiegamebundles",
+      "name": "IndieGameBundles · 免费游戏",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "indiegamebundles",
+            "url": "https://www.indiegamebundles.com/category/free/feed/",
+            "limit": 25
+          }
+        ],
+        "fixedCategory": "game"
+      }
+    },
+    {
+      "id": "rss-iplaysoft",
+      "name": "异次元软件世界",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "iplaysoft",
+            "url": "https://www.iplaysoft.com/feed",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-isthereanydeal",
+      "name": "IsThereAnyDeal · 喜加一",
+      "kind": "itad",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "mode": "giveaways",
+        "limit": 30,
+        "fallbackRssUrl": "https://isthereanydeal.com/feeds/US/giveaways.rss"
+      }
+    },
+    {
+      "id": "rss-itch-free",
+      "name": "itch.io · 100% 限免游戏",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "itch-free",
+            "url": "https://itch.io/games/on-sale.xml",
+            "limit": 25,
+            "only100Off": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-ithome",
+      "name": "IT之家",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "ithome",
+            "url": "https://www.ithome.com/rss/",
+            "limit": 25
+          }
+        ],
+        "fixedCategory": "tech"
+      }
+    },
+    {
+      "id": "rss-keylol",
+      "name": "其乐 Keylol",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "keylol",
+            "url": "https://keylol.com/forum.php?mod=rss",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-laozuo",
+      "name": "老左博客 · VPS 优惠",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "laozuo",
+            "url": "https://www.laozuo.org/feed",
+            "limit": 15,
+            "categoryHint": "vps"
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-leiphone",
+      "name": "雷锋网 · AI 与科技",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "tech",
+        "feeds": [
+          {
+            "id": "leiphone",
+            "url": "https://www.leiphone.com/feed",
+            "limit": 20,
+            "categoryHint": "tech"
+          }
+        ],
+        "fixedCategory": "tech"
+      }
+    },
+    {
+      "id": "rss-llm-intel",
+      "name": "LLM 情报 · 额度变更流",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "ai",
+        "feeds": [
+          {
+            "id": "llm-intel",
+            "url": "https://free-llm-intel.aishort.top/feeds/llm-intel-changes.xml",
+            "limit": 30,
+            "categoryHint": "ai",
+            "uniqueByExternalId": true
+          }
+        ],
+        "fixedCategory": "ai"
+      }
+    },
+    {
+      "id": "rss-lowendbox",
+      "name": "LowEndBox · VPS 优惠",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "lowendbox",
+            "url": "https://lowendbox.com/feed/",
+            "limit": 20
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-lowendspirit",
+      "name": "LowEndSpirit · 低价主机",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "lowendspirit",
+            "url": "https://lowendspirit.com/discussions/feed.rss",
+            "limit": 20,
+            "categoryHint": "vps"
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-lowendtalk",
+      "name": "LowEndTalk · 黑五/VPS一手",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "lowendtalk",
+            "url": "https://lowendtalk.com/categories/offers/feed.rss",
+            "limit": 25,
+            "categoryHint": "vps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-meta-appinn",
+      "name": "小众软件论坛 · 发现频道",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "meta-appinn",
+            "url": "https://meta.appinn.net/c/faxian/10.rss",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-milelion-sg",
+      "name": "The MileLion · 新加坡银行卡",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "milelion-sg",
+            "url": "https://milelion.com/feed/",
+            "limit": 15,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-nakayama",
+      "name": "薅羊毛情报站 · Nakayama",
+      "kind": "rss",
+      "builtIn": false,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "nakayama",
+            "url": "http://192.168.1.200:33338/nakayama.xml",
+            "limit": 50,
+            "categoryHint": "other"
+          }
+        ],
+        "kindHint": "freebie",
+        "categoryHint": "other",
+        "fixedCategory": "other"
+      }
+    },
+    {
+      "id": "rss-nikkei-cn",
+      "name": "日经中文网 · 亚洲政经",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "news",
+        "categoryHint": "news",
+        "feeds": [
+          {
+            "id": "nikkei-cn",
+            "url": "https://cn.nikkei.com/rss.html",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-nodeloc",
+      "name": "NodeLoc · 中文羊毛与VPS",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 900,
+      "config": {
+        "feeds": [
+          {
+            "id": "nodeloc-lottery",
+            "url": "https://www.nodeloc.com/n/lottery/feed.rss",
+            "limit": 30
+          }
+        ],
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "rss-nodeseek",
+      "name": "NodeSeek · 福利情报",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 300,
+      "config": {
+        "feeds": [
+          {
+            "id": "nodeseek",
+            "url": "https://rss.nodeseek.com/",
+            "limit": 40,
+            "includeCategories": [
+              "info",
+              "promotion",
+              "trade"
+            ]
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-openai-blog",
+      "name": "OpenAI 官方博客",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "ai",
+        "feeds": [
+          {
+            "id": "openai-blog",
+            "url": "https://openai.com/news/rss.xml",
+            "limit": 15,
+            "categoryHint": "ai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-openalternative",
+      "name": "OpenAlternative · 开源替代目录",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "opensource",
+        "categoryHint": "opensource",
+        "feeds": [
+          {
+            "id": "openalternative",
+            "url": "https://openalternative.co/rss.xml",
+            "limit": 20,
+            "kindHint": "opensource",
+            "categoryHint": "opensource"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-ozbargain",
+      "name": "OzBargain · 澳区免费好价",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "ozbargain",
+            "url": "https://www.ozbargain.com.au/feed",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-pointstalent",
+      "name": "抛因特达人 · 信用卡与常旅客羊毛",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "pointstalent",
+            "url": "https://www.pointstalent.com/feed",
+            "limit": 15,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-producthunt",
+      "name": "Product Hunt",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "producthunt",
+            "url": "https://www.producthunt.com/feed",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-qbitai",
+      "name": "量子位 · AI 前沿",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "ai",
+        "feeds": [
+          {
+            "id": "qbitai",
+            "url": "https://www.qbitai.com/feed",
+            "limit": 20,
+            "categoryHint": "ai"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-apphookup",
+      "name": "Reddit · AppHookup（App 限免）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "apphookup",
+            "url": "https://www.reddit.com/r/AppHookup/hot.rss",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-efreebies",
+      "name": "Reddit · eFreebies",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "efreebies",
+            "url": "https://www.reddit.com/r/efreebies/hot.rss",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-freebies",
+      "name": "Reddit · freebies",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "freebies",
+            "url": "https://www.reddit.com/r/freebies/hot.rss",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-freeebooks",
+      "name": "Reddit · FreeEBOOKS",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "freeebooks",
+            "url": "https://www.reddit.com/r/FreeEBOOKS/hot.rss",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-freegames",
+      "name": "Reddit · FreeGameFindings",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "freegamefindings",
+            "url": "https://www.reddit.com/r/FreeGameFindings/hot.rss",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-freegamesonsteam",
+      "name": "Reddit · FreeGamesOnSteam",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "freegamesonsteam",
+            "url": "https://www.reddit.com/r/FreeGamesOnSteam/hot.rss",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-gamedeals",
+      "name": "Reddit · GameDeals（含打折）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "gamedeals",
+            "url": "https://www.reddit.com/r/GameDeals/hot.rss",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-reddit-googleplay",
+      "name": "Reddit · GooglePlayDeals",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "googleplaydeals",
+            "url": "https://www.reddit.com/r/googleplaydeals/hot.rss",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-rfi-cn",
+      "name": "法广中文 · 国际时政",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "rfi-cn",
+            "url": "https://www.rfi.fr/cn/rss",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-ruanyifeng",
+      "name": "阮一峰 · 科技爱好者周刊",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 21600,
+      "config": {
+        "feeds": [
+          {
+            "id": "ruanyifeng",
+            "url": "https://www.ruanyifeng.com/blog/atom.xml",
+            "limit": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-selfhst-weekly",
+      "name": "selfh.st · 自托管周报",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 21600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "opensource",
+        "feeds": [
+          {
+            "id": "selfhst-weekly",
+            "url": "https://selfh.st/rss/",
+            "limit": 15,
+            "kindHint": "info",
+            "categoryHint": "opensource"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-sharewareonsale",
+      "name": "SharewareOnSale · 100% 限免",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "sharewareonsale",
+            "url": "https://sharewareonsale.com/feed",
+            "limit": 25,
+            "titleKeywords": [
+              "100% discount",
+              "free"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-slickdeals",
+      "name": "Slickdeals（需过盾）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "slickdeals",
+            "url": "https://slickdeals.net/newsearch.php?rss=1&searcharea=deals&searchin=first",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-smzdm",
+      "name": "什么值得买",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "smzdm",
+            "url": "https://www.smzdm.com/rss/",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-solidot",
+      "name": "Solidot · 极客科技",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "solidot",
+            "url": "https://www.solidot.org/index.rss",
+            "limit": 20
+          }
+        ],
+        "fixedCategory": "tech"
+      }
+    },
+    {
+      "id": "rss-sspai",
+      "name": "少数派",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "feeds": [
+          {
+            "id": "sspai",
+            "url": "https://sspai.com/feed",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-supabase-blog",
+      "name": "Supabase 官方博客",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "cloud",
+        "feeds": [
+          {
+            "id": "supabase-blog",
+            "url": "https://supabase.com/rss.xml",
+            "limit": 20,
+            "kindHint": "info",
+            "categoryHint": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-tickcoupon",
+      "name": "TickCoupon · 终身软件限免",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "tickcoupon",
+            "url": "https://giveaway.tickcoupon.com/feed/",
+            "limit": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-tldr-tech",
+      "name": "TLDR Tech · 科技早报",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 7200,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "tech",
+        "feeds": [
+          {
+            "id": "tldr-tech",
+            "url": "https://tldr.tech/api/rss/tech",
+            "limit": 15,
+            "kindHint": "info",
+            "categoryHint": "tech"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-tmtpost",
+      "name": "钛媒体 · 商业科技",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "tech",
+        "feeds": [
+          {
+            "id": "tmtpost",
+            "url": "https://www.tmtpost.com/rss.xml",
+            "limit": 20,
+            "categoryHint": "tech"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-uscardforum-bank",
+      "name": "美卡论坛 · 银行账户奖励",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "uscardforum-bank",
+            "url": "https://www.uscardforum.com/c/rewards/bank-accounts/6.rss",
+            "limit": 25,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-uscardforum-cc",
+      "name": "美卡论坛 · 信用卡专版",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "uscardforum-cc",
+            "url": "https://www.uscardforum.com/c/rewards/5.rss",
+            "limit": 25,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-uscreditcardguide-zh",
+      "name": "美国信用卡指南 · 中文精选",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "uscreditcardguide-zh",
+            "url": "https://www.uscreditcardguide.com/zh/feed/",
+            "limit": 15,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-uscreditcards101",
+      "name": "美国信用卡 101 · 美卡与开户奖",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "categoryHint": "bankcard",
+        "feeds": [
+          {
+            "id": "uscreditcards101",
+            "url": "https://www.uscreditcards101.com/feed/",
+            "limit": 20,
+            "categoryHint": "bankcard"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-veidc",
+      "name": "VEIDC · 主机商促销",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "veidc",
+            "url": "https://www.veidc.com/feed",
+            "limit": 20,
+            "categoryHint": "vps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-vercel-changelog",
+      "name": "Vercel Changelog",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "info",
+        "categoryHint": "cloud",
+        "feeds": [
+          {
+            "id": "vercel-changelog",
+            "url": "https://vercel.com/atom",
+            "limit": 20,
+            "kindHint": "info",
+            "categoryHint": "cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-voa-cn",
+      "name": "美国之音中文 · 国际要闻",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "news",
+        "categoryHint": "news",
+        "feeds": [
+          {
+            "id": "voa-cn",
+            "url": "https://www.voachinese.com/api/",
+            "limit": 20,
+            "categoryHint": "news"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-vonbeau",
+      "name": "VonBeau · 免费样品（需过盾）",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "feeds": [
+          {
+            "id": "vonbeau",
+            "url": "https://www.vonbeau.com/feed/",
+            "limit": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-vpser",
+      "name": "VPS 侦探 · 主机优惠",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "vpser",
+            "url": "https://www.vpser.net/feed",
+            "limit": 15,
+            "categoryHint": "vps"
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-vpsgo",
+      "name": "VPSGO · 主机促销",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "vpsgo",
+            "url": "https://www.vpsgo.com/feed",
+            "limit": 20,
+            "categoryHint": "vps"
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-vpsjxw",
+      "name": "VPS精选网 · 中文主机促销",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 1800,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "vpsjxw",
+            "url": "https://www.vpsjxw.com/feed",
+            "limit": 20,
+            "categoryHint": "vps"
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-vpsxb",
+      "name": "VPS小站 · 特价主机",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": true,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "deal",
+        "categoryHint": "vps",
+        "feeds": [
+          {
+            "id": "vpsxb",
+            "url": "https://www.vpsxb.net/feed/",
+            "limit": 20,
+            "categoryHint": "vps"
+          }
+        ],
+        "fixedCategory": "vps"
+      }
+    },
+    {
+      "id": "rss-wallstreetcn",
+      "name": "华尔街见闻 · 经济股票",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "feeds": [
+          {
+            "id": "wallstreetcn",
+            "url": "https://dedicated.wallstreetcn.com/rss.xml",
+            "limit": 25
+          }
+        ]
+      }
+    },
+    {
+      "id": "rss-yxssp",
+      "name": "异星软件空间 · 免费软件",
+      "kind": "rss",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "kindHint": "freebie",
+        "categoryHint": "software",
+        "feeds": [
+          {
+            "id": "yxssp",
+            "url": "https://www.yxssp.com/feed",
+            "limit": 20,
+            "categoryHint": "software"
+          }
+        ]
+      }
+    },
+    {
+      "id": "steam-free",
+      "name": "Steam · 限时免费",
+      "kind": "steam",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "count": 50
+      }
+    },
+    {
+      "id": "tg-channels",
+      "name": "Telegram 羊毛频道",
+      "kind": "telegram",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 10800,
+      "config": {
+        "channels": []
+      }
+    },
+    {
+      "id": "tg-cn-deals",
+      "name": "TG · 中文科技/VPS/羊毛",
+      "kind": "telegram",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 300,
+      "config": {
+        "channels": [
+          "zaihuapd",
+          "zaihuanews",
+          "v2ex_channel",
+          "appinnfeed"
+        ],
+        "fixedCategory": ""
+      }
+    },
+    {
+      "id": "tg-freegames",
+      "name": "TG · 免费游戏情报",
+      "kind": "telegram",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 300,
+      "config": {
+        "channels": [
+          "freegamesnews",
+          "steamfreebies"
+        ]
+      }
+    },
+    {
+      "id": "tg-pan-yiove",
+      "name": "TG · Yiove 综合资源（资料/图书/游戏）",
+      "kind": "telegram",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "channels": [
+          "YioveComplex"
+        ],
+        "fixedCategory": "pan",
+        "splitNumbered": true
+      }
+    },
+    {
+      "id": "tg-pan-yunpan",
+      "name": "TG · 网盘资源收藏（迅雷/阿里/夸克）",
+      "kind": "telegram",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 600,
+      "config": {
+        "channels": [
+          "yunpanxunlei",
+          "sharealiyun",
+          "yunpans"
+        ],
+        "fixedCategory": "pan"
+      }
+    },
+    {
+      "id": "tg-tossichannel",
+      "name": "TG · 港卡/银联/跨境优惠",
+      "kind": "telegram",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 900,
+      "config": {
+        "categoryHint": "bankcard",
+        "channels": [
+          "tossichannel"
+        ]
+      }
+    },
+    {
+      "id": "v2ex-cloud",
+      "name": "V2EX · 云计算",
+      "kind": "v2ex",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "node": "cloud"
+      }
+    },
+    {
+      "id": "v2ex-deals",
+      "name": "V2EX · 优惠信息",
+      "kind": "v2ex",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 300,
+      "config": {
+        "node": "deals"
+      }
+    },
+    {
+      "id": "v2ex-free",
+      "name": "V2EX · 免费赠送",
+      "kind": "v2ex",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 120,
+      "config": {
+        "node": "free"
+      }
+    },
+    {
+      "id": "v2ex-promotions",
+      "name": "V2EX · 推广与注册送",
+      "kind": "v2ex",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 600,
+      "config": {
+        "node": "promotions"
+      }
+    },
+    {
+      "id": "v2ex-share",
+      "name": "V2EX · 分享发现",
+      "kind": "v2ex",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 600,
+      "config": {
+        "node": "share"
+      }
+    },
+    {
+      "id": "weibo-freebies",
+      "name": "微博 · 福利搜索（噪声高，默认关）",
+      "kind": "weibo",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 1800,
+      "config": {
+        "keywords": [
+          "免费领取",
+          "白嫖攻略",
+          "羊毛"
+        ],
+        "limitPerKeyword": 20
+      }
+    },
+    {
+      "id": "xhs-search",
+      "name": "小红书 · 福利搜索",
+      "kind": "ingest",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "keyword": "免费领取"
+      }
+    },
+    {
+      "id": "xiaoheihe-search",
+      "name": "小黑盒 · 福利搜索",
+      "kind": "ingest",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "keyword": "免费"
+      }
+    },
+    {
+      "id": "zhihu-search",
+      "name": "知乎 · 福利搜索",
+      "kind": "ingest",
+      "builtIn": true,
+      "enabled": false,
+      "interval_sec": 3600,
+      "config": {
+        "keyword": "免费领取"
+      }
+    }
+  ]
+}
