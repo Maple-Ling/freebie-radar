@@ -1,0 +1,8 @@
+[Unit]
+Description=Translate GitHub Trending summaries to Chinese and update rankings
+
+[Service]
+Type=oneshot
+User=maple
+Group=Users
+ExecStart=/usr/bin/python3 /vol1/1000/docker/freebie-radar/translate_github.py

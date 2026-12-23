@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly GitHub Trending translation/ranking refresh
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=radar-github-translate.service
+
+[Install]
+WantedBy=timers.target

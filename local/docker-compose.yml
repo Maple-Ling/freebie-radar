@@ -1,0 +1,33 @@
+services:
+  radar:
+    image: zichuanlan/freebie-radar:latest
+    container_name: freebie-radar
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "33334:8788"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      PORT: "8788"
+      HOST: "0.0.0.0"
+      DATABASE_PATH: /data/radar.db
+      TZ: Asia/Shanghai
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8788/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s

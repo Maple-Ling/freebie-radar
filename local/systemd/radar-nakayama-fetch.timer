@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh nakayama RSS every 2 hours
+
+[Timer]
+OnCalendar=*-*-* *:05/2:00
+Persistent=true
+Unit=radar-nakayama-fetch.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Freebie Radar local RSS feeds (port 33338)
+
+[Service]
+Type=simple
+User=maple
+Group=Users
+ExecStart=/usr/bin/python3 -m http.server 33338 --bind 0.0.0.0 --directory /vol1/1000/docker/freebie-radar/local-feeds
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily hot words push at 08:30 (optional, disabled)
+
+[Timer]
+OnCalendar=*-*-* 08:30:00
+Persistent=true
+Unit=radar-hot-push.service
+
+[Install]
+WantedBy=timers.target
